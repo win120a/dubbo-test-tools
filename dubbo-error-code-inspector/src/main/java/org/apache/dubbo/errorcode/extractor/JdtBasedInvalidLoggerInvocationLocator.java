@@ -68,7 +68,7 @@ public class JdtBasedInvalidLoggerInvocationLocator implements InvalidLoggerInvo
 
         String sourceFileName = FileUtils.getSourceFilePathFromClassFilePath(classFile);
 
-        if (!Files.isRegularFile(Paths.get(sourceFileName))) {
+        if (sourceFileName.isEmpty()) {
             System.out.println("Unable to get source file of this class file: " + classFile);
             return Collections.emptyList();
         }

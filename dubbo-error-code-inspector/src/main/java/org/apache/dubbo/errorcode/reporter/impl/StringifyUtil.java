@@ -54,8 +54,9 @@ final class StringifyUtil {
         sortedFileNameKeys.sort(FilePathComparator.getInstance());
 
         for (String key : sortedFileNameKeys) {
+            String sourceFile = FileUtils.getSourceFilePathFromClassFilePath(key);
 
-            illegalInvocationReportStringBuilder.append(FileUtils.getSourceFilePathFromClassFilePath(key));
+            illegalInvocationReportStringBuilder.append(sourceFile.isEmpty() ? key : sourceFile);
 
             illegalInvocationReportStringBuilder.append(": ");
             illegalInvocationReportStringBuilder.append("\n");

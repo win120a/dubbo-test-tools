@@ -90,8 +90,8 @@ public final class FileUtils {
             return generatedSourcesResult;
         }
 
-        // Still can't find source file. Return a simple replace result to display the .
-        return simpleReplaceResult;
+        // Still can't find source file. Return an empty string.
+        return "";
     }
 
     public static List<String> loadConfigurationFileInResources(String path) {
